@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-qIwUX83sQPKq59VUtLi87n9qkTs3f4z2bDUfdQGTAMA='; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alejandro Rodríguez | Python y Django en Sevilla</title>
+  <title>Alejandro Rodríguez | Backend con Python y Django en Sevilla</title>
   <meta name="description" content="Backend con Python y Django en Sevilla desde 2017. Trabajo a diario con agentes de IA. Aquí puedes ver mis proyectos y escribirme.">
   <meta property="og:title" content="Alejandro Rodríguez | Backend con Python y Django">
   <meta property="og:description" content="Backend en Sevilla. Trabajo a diario con agentes de IA. Proyectos y contacto.">
@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://alerodrom.es/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alejandro Rodríguez. Ingeniero del software en Sevilla. Escribo sobre programar con IA.">
+  <meta property="og:image:alt" content="Alejandro Rodríguez. Backend con Python y Django en Sevilla. Trabajo a diario con agentes de IA.">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@alerodrom">
@@ -43,6 +43,7 @@
       --accent: #0f766e; --card: #ffffff;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
     }
     @media (prefers-color-scheme: dark) {
       :root { --bg: #0c0a09; --fg: #f5f5f4; --muted: #a8a29e; --line: #292524; --accent: #2dd4bf; --card: #1c1917; }
@@ -50,9 +51,16 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--sans); }
     main { max-width: 680px; margin: 0 auto; padding: 14vh 24px 48px; }
-    .kicker { font: 14px var(--mono); color: var(--accent); margin: 0 0 12px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin: 0 0 12px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font: 14px var(--mono); }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+    section { scroll-margin-top: 16px; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    .kicker { font: 14px var(--mono); color: var(--accent); margin: 0; }
     h1 { font-size: clamp(32px, 6vw, 44px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
-    .lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+    .lead { font-size: 20px; color: var(--muted); margin: 0 0 20px; }
+    .cta { margin: 0 0 16px; }
     .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .links a { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
                color: var(--fg); text-decoration: none; font-weight: 500; background: var(--card); }
@@ -62,7 +70,7 @@
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     a { color: var(--accent); }
     section { margin: 56px 0 0; }
-    h2 { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+    h2 { font: 650 18px/1.3 var(--sans); color: var(--fg); margin: 0 0 12px; }
     section > p { margin: 0 0 12px; }
     .cv { list-style: none; margin: 0; padding: 0; }
     .cv li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -77,34 +85,45 @@
     .project p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
     .tag { font: 12px var(--mono); color: var(--muted); margin-left: 6px; }
     .edu { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
-    @media (max-width: 520px) { .cv li { grid-template-columns: 1fr; gap: 0; } main { padding-top: 40px; } section { margin-top: 40px; } }
+    @media (max-width: 520px) { .cv li { grid-template-columns: 1fr; gap: 0; } main { padding-top: 40px; } section { margin-top: 40px; }
+      .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .links a { display: block; padding-inline: 8px; text-align: center; } }
     footer { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; color: var(--muted); font: 13px var(--mono); }
   </style>
 </head>
 <body>
   <main>
-    <p class="kicker">// alerodrom</p>
+    <div class="top">
+      <p class="kicker">// alerodrom</p>
+      <nav aria-label="Secciones">
+        <ul class="nav" role="list">
+          <li><a href="#ahora">Ahora</a></li>
+          <li><a href="#trayectoria">Trayectoria</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
     <h1>Alejandro Rodríguez</h1>
     <p class="lead">Desde 2017 hago backend con Python y Django en Sevilla. Ahora trabajo a diario con agentes de IA y escribo sobre ello.</p>
 
-    <ul class="links">
+    <p class="cta">Escríbeme si tienes una oferta de backend, un proyecto freelance o quieres hablar de IA y desarrollo.</p>
+    <ul class="links" role="list">
       <li><a class="primary" href="mailto:hola@alerodrom.es">Escríbeme</a></li>
       <li><a href="https://www.linkedin.com/in/alerodrom/" target="_blank" rel="me noopener">LinkedIn</a></li>
       <li><a href="https://github.com/alerodrom" target="_blank" rel="me noopener">GitHub</a></li>
       <li><a href="https://x.com/alerodrom" target="_blank" rel="me noopener">X</a></li>
     </ul>
 
-    <section>
+    <section id="ahora">
       <h2>Ahora</h2>
       <p>En Spazious, que desde 2026 forma parte de Visiting Media, desarrollo el backend de un producto para grupos y eventos en hoteles y lo integro con sistemas de gestión hotelera.</p>
-      <p>En mi equipo usamos agentes de IA para pasar de un ticket de Jira a una PR. Dejamos en el repo instrucciones según la parte del código que toque cada agente. Antes de integrar un cambio, revisamos el código y las pruebas.</p>
-      <p>Claude Code es mi herramienta principal. Uso Paperclip para coordinar agentes y Orca para gestionar worktrees y sesiones. El flujo incorpora a Codex como revisor independiente: cuestiona mis planes antes de que Claude Code los implemente y busca fallos en los cambios antes de que la PR llegue al equipo.</p>
+      <p>En mi equipo usamos agentes de IA para llevar tickets de Jira hasta una PR. Uso Claude Code para implementar cambios y Codex para revisar planes y buscar fallos. Antes de integrar los cambios, revisamos el código y las pruebas.</p>
     </section>
 
-    <section>
+    <section id="trayectoria">
       <h2>Trayectoria</h2>
-      <ul class="cv">
-        <li><span class="when">2023 – hoy</span><div><strong>Backend en Spazious</strong> <span class="tag">parte de Visiting Media</span><p>Producto e integraciones con PMS hoteleros. Desarrollo con agentes de IA.</p></div></li>
+      <ul class="cv" role="list">
+        <li><span class="when">2023 – hoy</span><div><strong>Backend en Spazious</strong> <span class="tag">parte de Visiting Media</span><p>Desarrollo el backend del producto para grupos y eventos e implemento integraciones con sistemas de gestión hotelera.</p></div></li>
         <li><span class="when">2021 – 2023</span><div><strong>Backend en Onestic</strong><p>Smartie, que conecta tiendas online con marketplaces, ERP y transportistas. Django y Celery.</p></div></li>
         <li><span class="when">2019 – 2021</span><div><strong>Django en Emergya</strong><p>Identidad digital sobre blockchain, un buscador de normativa con Elasticsearch y apps para el sector público.</p></div></li>
         <li><span class="when">2018 – 2019</span><div><strong>Django en Enreda</strong><p>Apps en Django y la plataforma de participación ciudadana CONSUL.</p></div></li>
@@ -114,7 +133,7 @@
       <p class="edu">Formación: Ingeniería Informática (Ingeniería del Software).</p>
     </section>
 
-    <section>
+    <section id="proyectos">
       <h2>Proyectos</h2>
       <div class="grid">
         <div class="project">
@@ -123,18 +142,14 @@
         </div>
         <div class="project">
           <h3><a href="https://github.com/alerodrom/fuelito" target="_blank" rel="noopener">fuelito</a></h3><span class="tag">Discord</span>
-          <p>Bot que calcula el combustible para una carrera.</p>
-        </div>
-        <div class="project">
-          <h3><a href="https://github.com/alerodrom/csgobot" target="_blank" rel="noopener">csgobot</a></h3><span class="tag">Telegram · 2017</span>
-          <p>Bot para organizar partidas 5v5 de CS:GO en un grupo de amigos.</p>
+          <p>Bot que estima el combustible para una carrera de sim racing según la duración, el tiempo por vuelta y el consumo.</p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="contacto">
       <h2>Contacto</h2>
-      <p>Si buscas a alguien para tu equipo, tienes un proyecto freelance o quieres hablar de IA y desarrollo, escríbeme a <a href="mailto:hola@alerodrom.es">hola@alerodrom.es</a> o por <a href="https://x.com/alerodrom" target="_blank" rel="noopener">X</a>.</p>
+      <p>Si buscas a alguien para tu equipo, tienes un proyecto freelance o quieres hablar de IA y desarrollo, escríbeme a <a href="mailto:hola@alerodrom.es">hola@alerodrom.es</a> o por <a href="https://x.com/alerodrom" target="_blank" rel="me noopener">X</a>.</p>
     </section>
   </main>
   <footer><span id="hora">Sevilla</span></footer>
