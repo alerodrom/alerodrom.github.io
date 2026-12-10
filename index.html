@@ -88,6 +88,8 @@
     @media (max-width: 520px) { .cv li { grid-template-columns: 1fr; gap: 0; } main { padding-top: 40px; } section { margin-top: 40px; }
       .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .links a { display: block; padding-inline: 8px; text-align: center; } }
     footer { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; color: var(--muted); font: 13px var(--mono); }
+    .top { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); }
+    section { scroll-margin-top: 96px; }
   </style>
 </head>
 <body>
