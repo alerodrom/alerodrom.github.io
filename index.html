@@ -36,6 +36,12 @@
     .links a.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
     .links a.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
     a { color: var(--accent); }
+    .projects { margin: 56px 0 0; }
+    .projects h2 { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+    .project { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--card); }
+    .project a { font-weight: 600; text-decoration: none; }
+    .project p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    footer { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; color: var(--muted); font: 13px var(--mono); }
   </style>
 </head>
 <body>
@@ -48,7 +54,27 @@
       <li><a class="primary" href="https://x.com/alerodrom" target="_blank" rel="me noopener">X</a></li>
       <li><a href="https://www.linkedin.com/in/alerodrom/" target="_blank" rel="me noopener">LinkedIn</a></li>
       <li><a href="https://github.com/alerodrom" target="_blank" rel="me noopener">GitHub</a></li>
+      <li><a href="mailto:hola@alerodrom.es">Email</a></li>
     </ul>
+
+    <section class="projects">
+      <h2>Proyectos</h2>
+      <div class="project">
+        <a href="https://github.com/alerodrom/fuelito" target="_blank" rel="noopener">fuelito</a>
+        <p>Bot de Discord que calcula el combustible para una carrera.</p>
+      </div>
+    </section>
   </main>
+  <footer><span id="hora">Sevilla</span></footer>
+  <script>
+    (function () {
+      var el = document.getElementById('hora');
+      function tick() {
+        var t = new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
+        el.textContent = t + ' en Sevilla';
+      }
+      tick(); setInterval(tick, 30000);
+    })();
+  </script>
 </body>
 </html>
