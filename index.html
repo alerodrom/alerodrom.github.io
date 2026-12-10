@@ -6,9 +6,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alejandro Rodríguez</title>
-  <meta name="description" content="Ingeniero del software en Sevilla. Escribo sobre programar con IA.">
+  <meta name="description" content="Ingeniero del software en Sevilla. Backend con Python y Django, y desarrollo con agentes de IA.">
   <meta property="og:title" content="Alejandro Rodríguez">
-  <meta property="og:description" content="Ingeniero del software en Sevilla. Escribo sobre programar con IA.">
+  <meta property="og:description" content="Ingeniero del software en Sevilla. Backend con Python y Django, y desarrollo con agentes de IA.">
   <meta property="og:url" content="https://alerodrom.es/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://alerodrom.es/og.png">
@@ -32,7 +32,7 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--sans); }
-    main { max-width: 680px; margin: 0 auto; padding: 18vh 24px 48px; }
+    main { max-width: 680px; margin: 0 auto; padding: 14vh 24px 48px; }
     .kicker { font: 14px var(--mono); color: var(--accent); margin: 0 0 12px; }
     h1 { font-size: clamp(32px, 6vw, 44px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
     .lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
@@ -43,11 +43,21 @@
     .links a.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
     .links a.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
     a { color: var(--accent); }
-    .projects { margin: 56px 0 0; }
-    .projects h2 { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+    section { margin: 56px 0 0; }
+    h2 { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; }
+    section > p { margin: 0 0 12px; }
+    .cv { list-style: none; margin: 0; padding: 0; }
+    .cv li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .cv li:first-child { border-top: 0; }
+    .cv .when { font: 14px/1.9 var(--mono); color: var(--muted); }
+    .cv strong { font-weight: 600; }
+    .cv p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+    .grid { display: grid; gap: 10px; }
     .project { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--card); }
     .project a { font-weight: 600; text-decoration: none; }
     .project p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    .tag { font: 12px var(--mono); color: var(--muted); margin-left: 6px; }
+    @media (max-width: 520px) { .cv li { grid-template-columns: 1fr; gap: 0; } }
     footer { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; color: var(--muted); font: 13px var(--mono); }
   </style>
 </head>
@@ -55,7 +65,7 @@
   <main>
     <p class="kicker">// alerodrom</p>
     <h1>Alejandro Rodríguez</h1>
-    <p class="lead">Ingeniero del software en Sevilla. Programando desde 2016, sobre todo con Python y Django.<br>Escribo sobre programar con IA.</p>
+    <p class="lead">Ingeniero del software en Sevilla. Backend con Python y Django desde 2017.<br>Ahora trabajo a diario con agentes de IA y escribo sobre ello.</p>
 
     <ul class="links">
       <li><a class="primary" href="https://x.com/alerodrom" target="_blank" rel="me noopener">X</a></li>
@@ -64,12 +74,46 @@
       <li><a href="mailto:hola@alerodrom.es">Email</a></li>
     </ul>
 
-    <section class="projects">
+    <section>
+      <h2>Ahora</h2>
+      <p>Backend en Spazious, que desde 2026 forma parte de Visiting Media. Hacemos software para grupos y eventos en hoteles.</p>
+      <p>Con mi equipo llevamos tickets de Jira hasta PRs revisados con agentes de IA. Los merges los sigo haciendo yo. Lo que más me interesa es que esto funcione en un producto real: buen contexto para los agentes, tests y revisión humana.</p>
+    </section>
+
+    <section>
+      <h2>Trayectoria</h2>
+      <ul class="cv">
+        <li><span class="when">2023 – hoy</span><div><strong>Spazious</strong> <span class="tag">parte de Visiting Media</span><p>Backend del producto e integraciones con PMS hoteleros. Desarrollo con agentes de IA.</p></div></li>
+        <li><span class="when">2021 – 2023</span><div><strong>Onestic</strong><p>Backend de Smartie, que conecta tiendas online con marketplaces, ERP y transportistas. Django y Celery.</p></div></li>
+        <li><span class="when">2019 – 2021</span><div><strong>Emergya</strong><p>Identidad digital sobre blockchain, un buscador de normativa con Elasticsearch y apps para el sector público.</p></div></li>
+        <li><span class="when">2018 – 2019</span><div><strong>Enreda</strong><p>Apps en Django y la plataforma de participación ciudadana CONSUL.</p></div></li>
+        <li><span class="when">2017 – 2018</span><div><strong>Fheel</strong><p>Becario. Plataforma web en Ruby on Rails.</p></div></li>
+        <li><span class="when">2017</span><div><strong>Globalplus</strong><p>Seguimiento GPS en tiempo real y gestión de carreras, en Django.</p></div></li>
+        <li><span class="when">2013</span><div><strong>Ingeniería Informática</strong><p>Ingeniería del Software. En 2016 empecé a cacharrear con scraping en Python.</p></div></li>
+      </ul>
+    </section>
+
+    <section>
       <h2>Proyectos</h2>
-      <div class="project">
-        <a href="https://github.com/alerodrom/fuelito" target="_blank" rel="noopener">fuelito</a>
-        <p>Bot de Discord que calcula el combustible para una carrera.</p>
+      <div class="grid">
+        <div class="project">
+          <a href="https://github.com/alerodrom/hawkbot" target="_blank" rel="noopener">hawkbot</a><span class="tag">Discord · Django</span>
+          <p>Bot que registra la actividad de un servidor de Discord, con un panel para verla.</p>
+        </div>
+        <div class="project">
+          <a href="https://github.com/alerodrom/fuelito" target="_blank" rel="noopener">fuelito</a><span class="tag">Discord</span>
+          <p>Bot que calcula el combustible para una carrera.</p>
+        </div>
+        <div class="project">
+          <a href="https://github.com/alerodrom/csgobot" target="_blank" rel="noopener">csgobot</a><span class="tag">Telegram · 2017</span>
+          <p>Bot para organizar partidas 5v5 de CS:GO en un grupo de amigos.</p>
+        </div>
       </div>
+    </section>
+
+    <section>
+      <h2>Contacto</h2>
+      <p>Si buscas a alguien para tu equipo, tienes un proyecto freelance o quieres hablar de IA y desarrollo, escríbeme a <a href="mailto:hola@alerodrom.es">hola@alerodrom.es</a> o por <a href="https://x.com/alerodrom" target="_blank" rel="noopener">X</a>.</p>
     </section>
   </main>
   <footer><span id="hora">Sevilla</span></footer>
